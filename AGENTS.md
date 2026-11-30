@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Routing is TanStack Router file routes (the template's fixed router); do not add react-router. Why: the stack supports only this router.
+- Public visitors reach certificate data only through the `verify_certificate` database function, which returns active certificates only and nothing else. Never add a public read policy on `certificates`. Why: failed lookups must not reveal whether a number is missing, pending or revoked.
+- Administrator rights live in `public.user_roles` (checked with `has_role`), never on `profiles`. Why: a role column on a user-editable table allows privilege escalation.
+- An account becomes an administrator only when its confirmed email is in `public.admin_allowlist` (a trigger on sign-up/confirmation grants the role). Public sign-up is turned off. Why: nobody may register themselves as an administrator.
+- Admin pages live under `src/routes/_authenticated/admin/` and read/write through the browser client in `src/lib/certificate-queries.ts`, so database row-level security is the enforcement point. Why: one place decides access, and a hidden URL is not security.
+- Certificate validation rules live in `src/lib/certificates.ts` and are mirrored by database constraints; change both together. Why: the database must reject what the form rejects.
+- `certificates` changes are recorded by the `certificates_audit` trigger into `certificate_audit_log`; do not write audit rows from app code. Why: history must not depend on the client.
+- Sign-in page is `/admin/login` (not `/auth`). Why: the owner asked for that address.
