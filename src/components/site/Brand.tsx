@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 export function Brand({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
   return (
     <span className={cn("flex min-w-0 items-center gap-3", className)}>
-      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-background ring-1 ring-border">
-        <img src={logo.url} alt="" width={44} height={44} className="size-full object-contain" />
+      <span className="flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-background px-1 ring-1 ring-border">
+        <img src={logo.url} alt="" width={64} height={44} className="size-full object-contain" />
       </span>
       <span className="min-w-0 leading-tight">
         <span

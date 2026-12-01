@@ -54,9 +54,23 @@ export function CertificateForm({
   const [errors, setErrors] = useState<CertificateFormErrors>({});
   const [generating, setGenerating] = useState(false);
 
+  // A new `initial` object resets the form. When it has no number yet, the next free
+  // number is filled in, but never over something the administrator has typed meanwhile.
   useEffect(() => {
     setForm(initial);
     setErrors({});
+    if (!onGenerateNumber || initial.certificate_number) return;
+    let cancelled = false;
+    onGenerateNumber()
+      .then((number) => {
+        if (cancelled) return;
+        setForm((prev) => (prev.certificate_number ? prev : { ...prev, certificate_number: number }));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initial]);
 
   function set<K extends keyof CertificateFormInput>(key: K, value: CertificateFormInput[K]) {

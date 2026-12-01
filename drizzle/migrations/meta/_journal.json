@@ -8,6 +8,13 @@
       "when": 1796074125335,
       "tag": "0000_certificate_verification_portal",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796103110788,
+      "tag": "0001_tighten_table_permissions",
+      "breakpoints": true
     }
   ]
 }

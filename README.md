@@ -486,3 +486,26 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## The Net Rider — Certificate Verification Portal
+
+- Public pages: `/` (home), `/verify-certificate`, `/about`, `/contact`.
+- Administration: `/admin/login` to sign in, `/admin` for the dashboard, adding and managing certificates.
+- Data lives in Lovable Cloud. The schema, access rules and the `verify_certificate` function are in `drizzle/migrations/`.
+
+### Administrators
+
+Public sign-up is turned off. An account becomes an administrator only when its confirmed
+email is on the authorised list (`public.admin_allowlist`). To create another account, open
+**More → Users → Add user → Create new user** in Lovable with an authorised email and a password.
+
+### Running and checking
+
+- `bun install`, then `bun run dev`.
+- `bun run test` runs the certificate rule tests.
+- `.env` holds the public backend address and publishable key and must stay committed.
+
+### Hosting
+
+The app is built for Lovable hosting (publish from the Lovable editor). It renders on the
+server, so it is not a static site; hosting it elsewhere needs a different build target.

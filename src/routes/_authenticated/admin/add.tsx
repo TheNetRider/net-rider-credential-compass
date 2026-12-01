@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { CertificateForm, EMPTY_CERTIFICATE_FORM } from "@/components/admin/CertificateForm";
@@ -30,20 +30,6 @@ function AddCertificate() {
     issue_date: todayIso(),
   }));
 
-  async function freshForm() {
-    let number = "";
-    try {
-      number = await nextCertificateNumber();
-    } catch {
-      number = "";
-    }
-    setInitial({ ...EMPTY_CERTIFICATE_FORM, issue_date: todayIso(), certificate_number: number });
-  }
-
-  useEffect(() => {
-    void freshForm();
-  }, []);
-
   const create = useMutation({
     mutationFn: createCertificate,
     onSuccess: async (certificate) => {
@@ -51,7 +37,7 @@ function AddCertificate() {
         description: `${certificate.student_name} — ${certificate.course_name}`,
       });
       await queryClient.invalidateQueries({ queryKey: certificateKeys.all });
-      await freshForm();
+      setInitial({ ...EMPTY_CERTIFICATE_FORM, issue_date: todayIso() });
     },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "The certificate could not be saved.");
